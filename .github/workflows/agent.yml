@@ -1,0 +1,34 @@
+name: OpenCode Agent
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar OpenCode
+        run: |
+          curl -fsSL https://opencode.ai/v2/install | bash
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+      - name: Rodar agente
+        run: |
+          opencode run --standalone --archived --auto --model opencode/hy4-flash-free "$(cat prompt.md)"
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      - name: Salvar alterações
+        run: |
+          git config user.name "opencode-agent"
+          git config user.email "opencode-agent@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "OpenCode Agent: atualizacao automatica"
+            git push
+          fi
