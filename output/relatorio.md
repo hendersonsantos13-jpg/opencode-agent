@@ -1,78 +1,74 @@
 # Relatório de Execução do Agente
 
-- **Data e hora da execução (UTC):** 2026-12-12 09:07:03 UTC (obtido com `date -u` no início da inspeção)
-- **Repositório:** `hendersonsantos13-jpg/opencode-agent` (`origin`)
-- **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
-- **Commit analisado:** `779071666ef1ab2d47bdf17b7e1de63fb0da040a` — "OpenCode Agent: atualizacao automatica" (2026-12-11T13:25:14Z)
-- **Gatilho:** `schedule` (workflow *OpenCode Agent*, `cron: "0 */6 * * *"`), `GITHUB_RUN_ID=48955885787`, ator `hendersonsantos13-jpg`
-- **Tipo de execução:** atualização do relatório já existente (`output/relatorio.md`)
+- **Data e hora da execução (UTC):** 2026-12-13 03:49:47 UTC (`date -u`, capturado no início da inspeção)
+- **Repositório:** `hendersonsantos13-jpg/opencode-agent` · **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
+- **Commit analisado:** `8bbeb3a315803bd2dac1617e6e9a99d2dffeadfd` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de 2026-12-12T09:07:34Z
+- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=49063482634` · `GITHUB_RUN_NUMBER=20` · ator `hendersonsantos13-jpg`
+- **Tipo de execução:** atualização do relatório existente em `output/relatorio.md`
 - **Estado do working tree:** limpo antes desta execução (`git status --short` vazio)
-- **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1; shallow/grafted). O commit analisado **adiciona os três arquivos de uma vez** (123 inserções, 0 exclusões), ou seja, é um *root commit*
-- **Arquivos versionados:** 3 — `prompt.md` (11 linhas), `.github/workflows/agent.yml` (34 linhas) e `output/relatorio.md` (78 linhas antes desta atualização)
-- **Versão do OpenCode no ambiente:** `opencode v2.5.1` (inalterada em relação às execuções recentes)
-- **Modelo solicitado no workflow:** `opencode/hy4-flash-free`
+- **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1, clone *shallow/grafted*); o commit analisado **adiciona os três arquivos** (123 inserções, 0 exclusões), comportando-se como *root commit*
+- **Arquivos versionados:** 3 — `prompt.md` (11 linhas), `.github/workflows/agent.yml` (34 linhas), `output/relatorio.md` (78 linhas antes desta escrita)
+- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow
 
 ## Resumo do projeto
 
-O repositório **não está vazio**, mas é um *scaffold* mínimo de automação, sem código de aplicação. Contém exatamente três arquivos versionados:
+O repositório **não está vazio**, mas é um *scaffold* mínimo de automação, sem código de aplicação. Contém exatamente três arquivos:
 
-1. `prompt.md` — as instruções desta tarefa (inspecionar o repositório, criar/atualizar `output/relatorio.md` com data/hora UTC, resumo, problemas e sugestões, não alterar nada fora de `output/` e registrar se o repositório estiver vazio).
+1. `prompt.md` — as instruções desta tarefa: inspecionar o repositório, criar/atualizar `output/relatorio.md` com data/hora UTC, resumo, problemas e sugestões, não alterar nada fora de `output/` e registrar se o repositório estiver vazio.
 2. `.github/workflows/agent.yml` — workflow **OpenCode Agent** que:
    - é disparado por agendamento (`cron: "0 */6 * * *"`, a cada 6 horas) e por `workflow_dispatch`;
    - roda em `ubuntu-latest` com `timeout-minutes: 20` e `permissions: contents: write`;
-   - faz checkout com `actions/checkout@v4` sem `fetch-depth`, resultando em clone raso;
-   - instala o OpenCode via `curl -fsSL https://opencode.ai/v2/install | bash` e inclui `$HOME/.opencode/bin` no `PATH`;
-   - executa `opencode run --standalone --archived --auto --model opencode/hy4-flash-free "$(cat prompt.md)"`, autenticado com `OPENCODE_API_KEY` (secret);
-   - configura identidade Git, roda `git add -A` e commita/pushed qualquer diferença com a mensagem "OpenCode Agent: atualizacao automatica".
+   - faz checkout com `actions/checkout@v4` sem `fetch-depth` (clone raso);
+   - instala o OpenCode via `curl -fsSL https://opencode.ai/v2/install | bash` e adiciona `$HOME/.opencode/bin` ao `PATH`;
+   - executa `opencode run --standalone --archived --auto --model opencode/hy4-flash-free "$(cat prompt.md)"` com `OPENCODE_API_KEY` (secret);
+   - configura identidade Git, roda `git add -A` e commita/pushed qualquer diferença como "OpenCode Agent: atualizacao automatica".
 3. `output/relatorio.md` — este relatório, versionado e reescrito a cada execução.
 
-Portanto, o "produto" do repositório é ele mesmo: um **agente agendado que se autoexecuta** para inspecionar o próprio repositório e gerar um relatório. Não há código de negócio, testes, documentação de uso nem dados de domínio além do workflow, do prompt e do relatório. O proprietário é uma conta pessoal (`hendersonsantos13-jpg`) e nenhum outro propósito é mencionado nos arquivos.
+O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecuta** para inspecionar o próprio repositório e gerar um relatório. Não há código de negócio, testes, documentação de uso nem dados de domínio além do workflow, do prompt e do relatório. O proprietário é uma conta pessoal (`hendersonsantos13-jpg`) e nenhum outro propósito aparece nos arquivos.
 
 ### Continuidade entre execuções
 
-O relatório anterior registrava o timestamp `2026-12-11 13:24:44 UTC` e o commit `4364631`. Nesta execução o relógio marca `2026-12-12 09:07:03 UTC`, ou **19h42m19s depois**. O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC: a execução anterior ocorreu ~1h25m após o slot das 12:00 de 11/12 e a atual ~3h07m após o slot das 06:00 de 12/12, com os slots das 18:00 (11/12) e 00:00 (12/12) sem execução visível. Soma-se essa ao histórico já registrado de intervalos de ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m e ~15h29m: atrasos e execuções perdidas são recorrentes na fila do GitHub Actions.
-
-O padrão de reescrita do histórico se repetiu: o único commit visível agora é `7790716`, datado de `2026-12-11T13:25:14Z` — **30 segundos depois** do timestamp do relatório anterior — e ele novamente **adiciona os três arquivos como novos** (123 inserções), em vez de aparecer como atualização incremental. Nas execuções anteriores o mesmo fenômeno ocorreu com `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s) e `9f9c69a` (24 s). Como o checkout é raso (1 commit, `grafted`), não é possível verificar localmente os commits antigos; tudo indica que o repositório é recriado/resetado a cada execução antes do commit automático, ou que o histórico é reescrito. A comparação entre execuções continua dependendo do conteúdo guardado no próprio relatório, o que é frágil; esta edição procura conter o crescimento do arquivo.
-
-A versão do OpenCode segue `v2.5.1` pela quarta execução consecutiva, sem a deriva observada antes (`v2.5.0` → `v2.5.1`), mas isso não elimina o risco: o instalador continua sem fixação de versão.
+- Relatório anterior: `2026-12-12 09:07:03 UTC`, commit `7790716`.
+- Execução atual: `2026-12-13 03:49:47 UTC` — **18h42m44s depois**.
+- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução anterior ocorreu ~3h07m após o slot das 06:00 (12/12); a atual, ~3h49m após o slot das 00:00 (13/12). Os slots das 12:00 e 18:00 de 12/12 não produziram execução visível. Atrasos de horas e slots perdidos são recorrentes (intervalos já registrados: ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m, ~15h29m).
+- Mais uma vez o histórico aparenta ter sido reescrito: o único commit visível é `8bbeb3a`, datado **31 segundos depois** do timestamp do relatório anterior, e adiciona os três arquivos como novos. O mesmo fenômeno foi registrado com `7790716` (30 s), `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s) e `9f9c69a` (24 s). Como o checkout é raso, isso só é detectável pelo timestamp guardado no próprio relatório — mecanismo frágil. Esta edição procura conter o crescimento do arquivo.
 
 ## Problemas ou melhorias encontradas
 
-1. **Ausência de código/documentação de projeto:** não há README, licença, `.gitignore`, testes nem código-fonte. O propósito do repositório só fica claro ao ler `prompt.md`.
-2. **Risco de violar a própria restrição da tarefa:** o workflow roda `git add -A`, que stageia *qualquer* alteração, e os commits analisados incluem mudanças em `.github/` e `prompt.md`, ou seja, fora de `output/`. O mecanismo automático de commit não reforça a regra da tarefa e pode comprometer arquivos de configuração do próprio agente.
-3. **Prompt acoplado ao workflow em tempo de execução:** o prompt é lido com `$(cat prompt.md)`. Alterá-lo muda o comportamento do agente sem tocar no `agent.yml` — útil, mas dificulta auditoria, pois o comportamento efetivo depende do estado do arquivo no commit analisado.
-4. **Ausência de `.gitignore`:** como o job usa `git add -A`, qualquer artefato local (cache do OpenCode, `.env`, logs, temporários) pode ser commitado acidentalmente.
-5. **Commit automático gera ruído e histórico questionável:** o relatório muda de timestamp a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria um commit novo. Pior: os commits aparecem como *root commits* que adicionam os três arquivos, impossibilitando auditoria incremental.
-6. **Sem controle de concorrência:** não há `concurrency` no workflow. Um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
-7. **Agendamento não é confiável para SLA:** o intervalo real entre execuções (agora ~19h42m) é bem maior que as 6 horas configuradas, com slots do cron perdidos e atrasos de 1 a 3 horas em relação ao slot observado. O `cron` do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
-8. **Dependências não fixadas:** a instalação via `curl ... | bash` e o modelo `opencode/hy4-flash-free` não têm versão fixada. A mudança de `v2.5.0` para `v2.5.1` entre execuções anteriores mostra que o ambiente muda sem aviso; executar um script remoto sem verificação de checksum é risco de cadeia de suprimentos.
-9. **Histórico raso no checkout:** `actions/checkout@v4` sem `fetch-depth: 0` produz clone *shallow/grafted* (apenas 1 commit visível), limitando a capacidade do agente de comparar execuções ou auditar a evolução — por isso a reescrita de histórico detectada agora só foi notada pelo timestamp guardado no próprio relatório.
-10. **Diretório `output/` não é criado explicitamente:** ele existe porque está versionado, mas se for removido ou o agente rodar em outro contexto, a escrita do relatório pode falhar. O workflow não garante `mkdir -p output`.
-11. **Permissões amplas e push direto na branch padrão:** `contents: write` é necessário para o push, mas `GITHUB_REF_PROTECTED=false` confirma que não há proteção de branch, revisão humana nem commit em branch separada com PR.
-12. **Sem observabilidade:** não há upload de artefatos, resumo no `$GITHUB_STEP_SUMMARY`, registro da versão instalada no runner nem notificação de falha, dificultando o diagnóstico de execuções agendadas. O `GITHUB_RUN_ID` só foi obtido porque o ambiente é acessível ao agente, não porque o workflow o registre.
-13. **Autorreferencialidade:** o relatório é ele próprio versionado e alterado pelo agente, retroalimentando o loop de commits e podendo mascarar regressões reais (inclusive a perda de histórico observada).
+1. **Ausência de código/documentação:** não há README, licença, `.gitignore`, testes nem código-fonte; o propósito só fica claro ao ler `prompt.md`.
+2. **Risco de violar a própria restrição da tarefa:** o workflow usa `git add -A`, que stageia qualquer alteração. Os commits analisados incluem mudanças em `.github/` e `prompt.md`, ou seja, fora de `output/`. A automação não reforça a regra "não faça mudanças fora de `output/`".
+3. **Sem `.gitignore`:** com `git add -A`, artefatos locais (cache do OpenCode, `.env`, logs, temporários) podem ser commitados acidentalmente.
+4. **Commit de ruído e histórico questionável:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit. Pior: os commits surgem como *root commits* com os três arquivos, impossibilitando auditoria incremental.
+5. **Prompt acoplado ao workflow em tempo de execução:** `$(cat prompt.md)` faz o comportamento efetivo depender do estado do arquivo no commit analisado, dificultando auditoria.
+6. **Sem controle de concorrência:** não há `concurrency`; um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
+7. **Agendamento não confiável para SLA:** intervalo real (~18h42m) bem maior que as 6 horas configuradas, com slots perdidos e atrasos de 3–4 horas em relação ao slot. O cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
+8. **Dependências não fixadas:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. O ambiente já mudou entre execuções anteriores (`v2.5.0` → `v2.5.1`).
+9. **Histórico raso:** `actions/checkout@v4` sem `fetch-depth: 0` limita a comparação entre execuções e a auditoria da reescrita de histórico detectada.
+10. **`output/` não é criado explicitamente:** existe porque está versionado; se removido, a escrita pode falhar. O workflow não garante `mkdir -p output`.
+11. **Permissões amplas e push direto na branch padrão:** `contents: write` é necessário para o push, mas `GITHUB_REF_PROTECTED=false` confirma ausência de proteção de branch, revisão humana ou PR.
+12. **Sem observabilidade:** não há upload de artefatos, resumo em `$GITHUB_STEP_SUMMARY`, registro da versão instalada nem notificação de falha. O `GITHUB_RUN_ID` só foi obtido porque o ambiente é acessível ao agente, não porque o workflow o registre.
+13. **Autorreferencialidade:** o relatório é versionado e alterado pelo agente, retroalimentando o loop de commits e podendo mascarar regressões reais (inclusive a perda de histórico).
 
 ## Sugestões práticas
 
-1. **Adicionar um `README.md`** curto explicando que o repositório é um agente agendado, o que ele faz, como disparar manualmente (`workflow_dispatch`) e onde o relatório é gerado.
-2. **Restringir o commit ao diretório permitido:** trocar `git add -A` por `git add output/` (ou `git add output/relatorio.md`), garantindo que a automação nunca altere `prompt.md`, `.github/` ou outros arquivos fora de `output/` — isso alinha o workflow à regra da tarefa.
-3. **Criar um `.gitignore`** com entradas como `.opencode/`, `*.log`, `.env`, `__pycache__/` e artefatos temporários, reduzindo o risco do `git add -A`.
-4. **Evitar commits de ruído:** comparar o conteúdo relevante antes de commitar (ignorando a linha de timestamp), agrupar relatórios por data ou publicar o relatório apenas como artefato, sem commitá-lo.
-5. **Adicionar `concurrency` ao workflow**, por exemplo:
+1. Adicionar um `README.md` curto explicando que o repositório é um agente agendado, o que ele faz, como disparar manualmente (`workflow_dispatch`) e onde o relatório é gerado.
+2. Substituir `git add -A` por `git add output/` (ou `git add output/relatorio.md`), alinhando o workflow à regra da tarefa e protegendo `prompt.md` e `.github/`.
+3. Criar um `.gitignore` com `.opencode/`, `*.log`, `.env`, `__pycache__/` e temporários.
+4. Evitar commits de ruído: comparar conteúdo ignorando a linha de timestamp, agrupar relatórios por data ou publicar o relatório apenas como artefato, sem commitá-lo.
+5. Adicionar `concurrency` ao workflow:
    ```yaml
    concurrency:
      group: opencode-agent
      cancel-in-progress: false
    ```
-   para evitar execuções sobrepostas e conflitos de push.
-6. **Ajustar expectativas de agendamento:** tratar o `cron` como "no máximo a cada 6 horas" ou usar um disparo externo (GitHub App, Action agendada dedicada) se houver SLA. Registrar o horário real de início e o `GITHUB_RUN_ID` no relatório já ajuda a monitorar atrasos e execuções perdidas.
-7. **Fixar versões:** usar uma versão específica do instalador/OpenCode (com verificação de checksum) e registrar a versão instalada e o modelo utilizado no relatório, garantindo reprodutibilidade — a mudança `v2.5.0` → `v2.5.1` em execuções anteriores mostra que isso já acontece na prática.
-8. **Aumentar o histórico quando necessário:** definir `fetch-depth: 0` no checkout se o agente precisar comparar execuções ou auditar alterações anteriores — isso tornaria visível uma eventual reescrita de histórico como a que vem acontecendo.
-9. **Garantir o diretório de saída:** incluir `mkdir -p output` no prompt ou em um step do workflow antes de escrever o relatório.
-10. **Restringir o push:** configurar proteção da branch `main` ou fazer o commit em branch dedicada com abertura de PR, exigindo revisão humana para alterações automáticas.
-11. **Publicar o relatório como artefato** (`actions/upload-artifact`) e/ou escrever um resumo em `$GITHUB_STEP_SUMMARY`, facilitando acompanhamento sem checkout.
-12. **Tornar falhas visíveis:** adicionar notificação (Slack/Teams, e-mail ou step com `::error::`) quando o agente, o commit ou o push falhar.
+6. Ajustar expectativas de agendamento: tratar o cron como "no máximo a cada 6 horas" ou usar disparo externo se houver SLA; manter o horário real e o `GITHUB_RUN_ID` no relatório para monitorar atrasos.
+7. Fixar versões do instalador/OpenCode (com checksum) e do modelo, registrando ambos no relatório para reprodutibilidade.
+8. Definir `fetch-depth: 0` no checkout quando for necessário comparar execuções ou auditar alterações anteriores.
+9. Incluir `mkdir -p output` no prompt ou em um step do workflow antes de escrever o relatório.
+10. Proteger a branch `main` ou comitar em branch dedicada com PR, exigindo revisão humana para alterações automáticas.
+11. Publicar o relatório como artefato (`actions/upload-artifact`) e/ou resumo em `$GITHUB_STEP_SUMMARY`.
+12. Tornar falhas visíveis com notificação (Slack/Teams/e-mail ou `::error::`) quando o agente, o commit ou o push falhar.
 
 ## Observação sobre o estado do repositório
 
-O repositório **não está vazio**: possui `prompt.md`, `.github/workflows/agent.yml` e `output/relatorio.md`. Porém, não há código de aplicação — apenas a infraestrutura de automação do agente e este relatório. Essa distinção foi registrada conforme solicitado na tarefa. Nesta execução, nenhuma alteração foi feita fora da pasta `output/`; o único arquivo modificado é `output/relatorio.md`.
+O repositório **não está vazio**: possui `prompt.md`, `.github/workflows/agent.yml` e `output/relatorio.md`, mas não há código de aplicação — apenas a infraestrutura de automação do agente e este relatório. Conforme solicitado, essa distinção foi registrada. Nesta execução, **nenhuma alteração foi feita fora da pasta `output/`**: o único arquivo modificado é `output/relatorio.md`.
