@@ -1,14 +1,14 @@
 # Relatório de Execução do Agente
 
-- **Data e hora da execução (UTC):** 2026-12-13 20:50:06 UTC (`date -u`, capturado no início da inspeção)
+- **Data e hora da execução (UTC):** 2026-12-14 12:09:13 UTC (`date -u`, capturado no início da inspeção)
 - **Repositório:** `hendersonsantos13-jpg/opencode-agent` · **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
-- **Commit analisado:** `3eba3dbe0b71ea02a4af230a2895dd6b16fa350c` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de 2026-12-13T03:50:12Z
-- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=49162070528` · `GITHUB_RUN_NUMBER=21` · ator `hendersonsantos13-jpg`
+- **Commit analisado:** `05855a225edf670abce0f5932522ea30dc013aba` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de 2026-12-13T20:50:30Z (24 segundos depois do timestamp do relatório anterior)
+- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=49282759634` · `GITHUB_RUN_NUMBER=22` · ator `hendersonsantos13-jpg`
 - **Tipo de execução:** atualização do relatório existente em `output/relatorio.md`
 - **Estado do working tree:** limpo antes desta execução (`git status --short` vazio)
 - **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1, clone *shallow/grafted*); o commit analisado **adiciona os três arquivos** como *root commit*
 - **Arquivos versionados:** 3 — `prompt.md` (11 linhas), `.github/workflows/agent.yml` (34 linhas), `output/relatorio.md`
-- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow
+- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow; `opencode --version` reporta **v2.5.1**
 
 ## Resumo do projeto
 
@@ -28,10 +28,10 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 
 ### Continuidade entre execuções
 
-- Relatório anterior: `2026-12-13 03:49:47 UTC`, commit `8bbeb3a`.
-- Execução atual: `2026-12-13 20:50:06 UTC` — **17h00m19s depois**.
-- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução anterior ocorreu ~3h49m após o slot das 00:00 (13/12); a atual, ~2h50m após o slot das 18:00 (13/12). Os slots das 06:00 e 12:00 de 13/12 não produziram execução visível. Atrasos de horas e slots perdidos são recorrentes (intervalos já registrados: ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m, ~15h29m, ~18h42m).
-- Mais uma vez o histórico aparenta ter sido reescrito: o único commit visível é `3eba3dbe`, datado **25 segundos depois** do timestamp do relatório anterior, e adiciona os três arquivos como novos. O mesmo fenômeno foi registrado com `8bbeb3a` (31 s), `7790716` (30 s), `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s) e `9f9c69a` (24 s). Como o checkout é raso, isso só é detectável pelo timestamp guardado no próprio relatório — mecanismo frágil.
+- Relatório anterior: `2026-12-13 20:50:06 UTC` — committed como `05855a2` (commit analisado nesta execução).
+- Execução atual: `2026-12-14 12:09:13 UTC` — **15h19m07s depois**.
+- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução anterior ocorreu ~2h50m após o slot das 18:00 (13/12); a atual, ~9m após o slot das 12:00 (14/12). Os slots das 00:00 e 06:00 de 14/12 não produziram execução visível. Atrasos de horas e slots perdidos são recorrentes (intervalos já registrados: ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m, ~15h29m, ~18h42m, ~17h00m).
+- Mais uma vez o histórico aparenta ter sido reescrito: o único commit visível é `05855a2`, datado **24 segundos depois** do timestamp do relatório anterior, e adiciona os três arquivos como novos. O mesmo fenômeno foi registrado com `8bbeb3a` (31 s), `7790716` (30 s), `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s), `9f9c69a` (24 s) e `3eba3dbe` (25 s). Como o checkout é raso, isso só é detectável pelo timestamp guardado no próprio relatório — mecanismo frágil.
 
 ## Problemas ou melhorias encontradas
 
@@ -41,8 +41,8 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 4. **Commit de ruído e histórico questionável:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit. Pior: os commits surgem como *root commits* com os três arquivos, impossibilitando auditoria incremental.
 5. **Prompt acoplado ao workflow em tempo de execução:** `$(cat prompt.md)` faz o comportamento efetivo depender do estado do arquivo no commit analisado, dificultando auditoria.
 6. **Sem controle de concorrência:** não há `concurrency`; um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
-7. **Agendamento não confiável para SLA:** intervalo real (~17h00m) bem maior que as 6 horas configuradas, com slots perdidos e atrasos de 2–4 horas em relação ao slot. O cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
-8. **Dependências não fixadas:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. O ambiente já mudou entre execuções anteriores (`v2.5.0` → `v2.5.1`).
+7. **Agendamento não confiável para SLA:** intervalo real (~15h19m) bem maior que as 6 horas configuradas, com slots perdidos e atrasos de horas em relação ao slot. O cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
+8. **Dependências não fixadas:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. A versão observada hoje é `v2.5.1`, mesma da execução anterior, mas nada garante isso no workflow.
 9. **Histórico raso:** `actions/checkout@v4` sem `fetch-depth: 0` limita a comparação entre execuções e a auditoria da reescrita de histórico detectada.
 10. **`output/` não é criado explicitamente:** existe porque está versionado; se removido, a escrita pode falhar. O workflow não garante `mkdir -p output`.
 11. **Permissões amplas e push direto na branch padrão:** `contents: write` é necessário para o push, mas `GITHUB_REF_PROTECTED=false` confirma ausência de proteção de branch, revisão humana ou PR.
