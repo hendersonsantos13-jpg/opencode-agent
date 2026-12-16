@@ -1,9 +1,9 @@
 # Relatório de Execução do Agente
 
-- **Data e hora da execução (UTC):** 2026-12-15 13:40:25 UTC (`date -u`, capturado no início da inspeção)
+- **Data e hora da execução (UTC):** 2026-12-16 08:20:40 UTC (`date -u`, capturado no início da inspeção)
 - **Repositório:** `hendersonsantos13-jpg/opencode-agent` · **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
-- **Commit analisado:** `4a3562a48782eb4ed78fd2088ca99563d9e4e59d` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de 2026-12-14T12:09:54Z (41 segundos depois do timestamp do relatório anterior)
-- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=49553415916` · `GITHUB_RUN_NUMBER=23` · ator `hendersonsantos13-jpg`
+- **Commit analisado:** `76b53f8955b82aa0b956c21d767403e1fb7f5227` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de 2026-12-15T13:40:55Z (30 segundos depois do timestamp do relatório anterior)
+- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=49752236995` · `GITHUB_RUN_NUMBER=24` · ator `hendersonsantos13-jpg`
 - **Tipo de execução:** atualização do relatório existente em `output/relatorio.md`
 - **Estado do working tree:** limpo antes desta execução (`git status --short` vazio)
 - **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1, clone *shallow/grafted*); o commit analisado **adiciona os três arquivos** como *root commit* (sem pais)
@@ -28,10 +28,10 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 
 ### Continuidade entre execuções
 
-- Relatório anterior: `2026-12-14 12:09:13 UTC` — committed como `4a3562a` (commit analisado nesta execução).
-- Execução atual: `2026-12-15 13:40:25 UTC` — **25h31m12s depois**.
-- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução anterior ocorreu ~9m após o slot das 12:00 (14/12); a atual, ~1h40m após o slot das 12:00 (15/12). Os slots das 18:00 (14/12) e das 00:00 e 06:00 (15/12) não produziram execução visível. Atrasos de horas e slots perdidos são recorrentes (intervalos já registrados: ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m, ~15h29m, ~18h42m, ~17h00m, ~15h19m).
-- Mais uma vez o histórico aparenta ter sido reescrito: o único commit visível é `4a3562a`, datado **41 segundos depois** do timestamp do relatório anterior, e adiciona os três arquivos como novos. O mesmo fenômeno foi registrado com `05855a2` (24 s), `8bbeb3a` (31 s), `7790716` (30 s), `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s), `9f9c69a` (24 s) e `3eba3dbe` (25 s). Como o checkout é raso, isso só é detectável pelo timestamp guardado no próprio relatório — mecanismo frágil.
+- Relatório anterior: `2026-12-15 13:40:25 UTC` — committed como `76b53f8` (commit analisado nesta execução).
+- Execução atual: `2026-12-16 08:20:40 UTC` — **18h40m15s depois**.
+- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução anterior ocorreu ~1h40m após o slot das 12:00 (15/12); a atual, ~2h20m após o slot das 06:00 (16/12). Os slots das 18:00 (15/12) e das 00:00 (16/12) não produziram execução visível. Atrasos de horas e slots perdidos são recorrentes (intervalos já registrados: ~19h39m, ~16h59m, ~15h18m, ~12h24m, ~10h18m, ~15h29m, ~18h42m, ~17h00m, ~15h19m, ~25h31m).
+- Mais uma vez o histórico aparenta ter sido reescrito: o único commit visível é `76b53f8`, datado **30 segundos depois** do timestamp do relatório anterior, e adiciona os três arquivos como novos. O mesmo fenômeno foi registrado com `4a3562a` (41 s), `05855a2` (24 s), `8bbeb3a` (31 s), `7790716` (30 s), `4364631` (35 s), `e5f5a29` (34 s), `f85ef2b` (36 s), `9f9c69a` (24 s) e `3eba3dbe` (25 s). Como o checkout é raso, isso só é detectável pelo timestamp guardado no próprio relatório — mecanismo frágil.
 
 ## Problemas ou melhorias encontradas
 
@@ -41,7 +41,7 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 4. **Commit de ruído e histórico questionável:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit. Pior: os commits surgem como *root commits* com os três arquivos, impossibilitando auditoria incremental.
 5. **Prompt acoplado ao workflow em tempo de execução:** `$(cat prompt.md)` faz o comportamento efetivo depender do estado do arquivo no commit analisado, dificultando auditoria.
 6. **Sem controle de concorrência:** não há `concurrency`; um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
-7. **Agendamento não confiável para SLA:** intervalo real (~25h31m) bem maior que as 6 horas configuradas, com slots perdidos e atrasos de horas em relação ao slot. O cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
+7. **Agendamento não confiável para SLA:** intervalo real (~18h40m) bem maior que as 6 horas configuradas, com slots perdidos e atrasos de horas em relação ao slot. O cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga.
 8. **Dependências não fixadas:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. A versão observada hoje é `v2.5.1`, mesma das execuções anteriores, mas nada garante isso no workflow.
 9. **Histórico raso:** `actions/checkout@v4` sem `fetch-depth: 0` limita a comparação entre execuções e a auditoria da reescrita de histórico detectada.
 10. **`output/` não é criado explicitamente:** existe porque está versionado; se removido, a escrita pode falhar. O workflow não garante `mkdir -p output`.
