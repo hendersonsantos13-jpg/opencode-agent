@@ -1,15 +1,15 @@
 # Relatório de Execução do Agente
 
-- **Data e hora da execução (UTC):** 2026-12-27 04:00:06 UTC (`date -u`, capturado no início da inspeção)
+- **Data e hora da execução (UTC):** 2026-12-27 12:34:50 UTC (`date -u`, capturado no início da inspeção)
 - **Repositório:** `hendersonsantos13-jpg/opencode-agent` · **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
-- **Commit analisado:** `1b051ecf894a78ac8e120a6628331d8a3ca52b46` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de `2026-12-26T21:20:47Z` (55 segundos depois do timestamp do relatório anterior; último push em `2026-12-26T21:20:48Z`)
-- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=52053854700` · `GITHUB_RUN_NUMBER=58` · `GITHUB_RUN_ATTEMPT=1` · ator `hendersonsantos13-jpg`
+- **Commit analisado:** `676d37c6f067c1f9775683d0354323923e876cd5` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent`, datado de `2026-12-27T04:00:38Z` (32 segundos depois do timestamp do relatório anterior; último push em `2026-12-27T04:00:39Z`)
+- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=52109287308` · `GITHUB_RUN_NUMBER=59` · `GITHUB_RUN_ATTEMPT=1` · ator `hendersonsantos13-jpg`
 - **Tipo de execução:** atualização do relatório existente em `output/relatorio.md`
 - **Estado do working tree:** limpo antes desta execução (`git status --short` vazio)
-- **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1, clone *shallow/grafted*, com `1b051ec` em `.git/shallow`); `git show --stat` confirma 3 arquivos e 121 inserções
+- **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1, clone *shallow/grafted*, com `676d37c` em `.git/shallow`); `git show --stat` confirma 3 arquivos e 121 inserções
 - **Arquivos versionados:** 3 — `prompt.md` (11 linhas), `.github/workflows/agent.yml` (34 linhas), `output/relatorio.md` (76 linhas antes desta atualização)
-- **Metadados do repositório:** público, criado em `2026-12-01T14:13:45Z`, atualizado em `2026-12-01T14:13:46Z`, último push em `2026-12-26T21:20:48Z`, 0 stars, 0 issues abertas, sem descrição, sem licença e sem tópicos (`GITHUB_EVENT_PATH`)
-- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow; `opencode --version` reporta **v2.6.7** — **décimo segundo ciclo consecutivo nesta versão** (sequência histórica: `v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7`)
+- **Metadados do repositório:** público, criado em `2026-12-01T14:13:45Z`, atualizado em `2026-12-01T14:13:46Z`, último push em `2026-12-27T04:00:39Z`, 0 stars, 0 issues abertas, sem descrição, sem licença e sem tópicos (`GITHUB_EVENT_PATH`)
+- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow; `opencode --version` reporta **v2.6.7** — **décimo terceiro ciclo consecutivo nesta versão** (sequência histórica: `v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7`); `OPENCODE_API_KEY` não está populada no ambiente visível ao processo do agente
 
 ## Resumo do projeto
 
@@ -29,11 +29,11 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 
 ### Continuidade entre execuções
 
-- Relatório anterior: `2026-12-26 21:19:52 UTC` — committed como `1b051ec`, datado de `2026-12-26T21:20:47Z`; este é justamente o commit agora analisado, gerado pela execução anterior (`GITHUB_RUN_NUMBER=57`).
-- Execução atual: `2026-12-27 04:00:06 UTC` — **6h40m14s depois** do relatório anterior, no `GITHUB_RUN_NUMBER=58` (avanço direto de 57 → 58, sem execuções intermediárias sem commit).
-- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução atual corresponde ao slot das 00:00 de 27/12 com **~4h00m06s de atraso**; a anterior correspondeu ao slot das 18:00 de 26/12 com ~3h19m52s de atraso. O atraso frente ao slot **aumentou ~40m14s**, mas o intervalo entre relatórios ficou em ~6h40m (mais próximo do nominal de 6 h que os ~8h59m do ciclo anterior), mantendo o padrão irregular: intervalos observados variaram de ~4h13m a mais de 25h (últimos ciclos: ~8h34m, ~9h27m, ~5h56m, ~7h58m, ~8h59m, **~6h40m**).
-- **Histórico linear mantido por oito ciclos consecutivos:** o commit analisado `1b051ec` é coerente com a execução anterior (data 55 s posterior ao timestamp do relatório anterior e compatível com o relatório de 76 linhas então produzido). Somando-se aos ciclos anteriores (`0cf61ac`, `9cb2326`, `5ae3a60`, `76ff964`, `21e95f6`, `d867b91` e `a285e36`), são **oito ciclos consecutivos sem sinais de reescrita de HEAD**, após 32 ciclos em que o HEAD aparentava ser reescrito como *root commit*. Ainda assim, `git rev-list --parents -n1 HEAD` não mostra pais e `.git/shallow` contém o próprio HEAD por causa do clone raso, então a cadeia completa não é verificável localmente.
-- A versão do OpenCode permanece **`v2.6.7`** pelo décimo segundo ciclo consecutivo. A estabilidade prolongada é positiva para reprodutibilidade, mas continua não sendo garantida pelo workflow, já que o instalador não fixa versão nem checksum.
+- Relatório anterior: `2026-12-27 04:00:06 UTC` — committed como `676d37c`, datado de `2026-12-27T04:00:38Z`; este é justamente o commit agora analisado, gerado pela execução anterior (`GITHUB_RUN_NUMBER=58`).
+- Execução atual: `2026-12-27 12:34:50 UTC` — **8h34m44s depois** do relatório anterior, no `GITHUB_RUN_NUMBER=59` (avanço direto de 58 → 59, sem execuções intermediárias sem commit).
+- O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC. A execução atual corresponde ao slot das 12:00 de 27/12 com **~34m50s de atraso**; a anterior correspondeu ao slot das 00:00 de 27/12 com ~4h00m06s de atraso. O atraso frente ao slot **diminuiu ~3h25m16s**, mas o intervalo entre relatórios subiu para ~8h34m (contra ~6h40m no ciclo anterior), mantendo o padrão irregular: intervalos observados variaram de ~4h13m a mais de 25h (últimos ciclos: ~9h27m, ~5h56m, ~7h58m, ~8h59m, ~6h40m, **~8h35m**).
+- **Histórico linear mantido por nove ciclos consecutivos:** o commit analisado `676d37c` é coerente com a execução anterior (data 32 s posterior ao timestamp do relatório anterior e compatível com o relatório de 76 linhas então produzido). Somando-se aos ciclos anteriores (`1b051ec`, `0cf61ac`, `9cb2326`, `5ae3a60`, `76ff964`, `21e95f6`, `d867b91` e `a285e36`), são **nove ciclos consecutivos sem sinais de reescrita de HEAD**, após 32 ciclos em que o HEAD aparentava ser reescrito como *root commit*. Ainda assim, `git rev-list --parents -n1 HEAD` não mostra pais e `.git/shallow` contém o próprio HEAD por causa do clone raso, então a cadeia completa não é verificável localmente.
+- A versão do OpenCode permanece **`v2.6.7`** pelo décimo terceiro ciclo consecutivo. A estabilidade prolongada é positiva para reprodutibilidade, mas continua não sendo garantida pelo workflow, já que o instalador não fixa versão nem checksum.
 
 ## Problemas ou melhorias encontradas
 
@@ -43,13 +43,14 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 4. **Commit de ruído:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit a cada execução, apenas para atualizar a data do relatório.
 5. **Prompt acoplado ao workflow em tempo de execução:** `$(cat prompt.md)` faz o comportamento efetivo depender do estado do arquivo no commit analisado, dificultando auditoria.
 6. **Sem controle de concorrência:** não há `concurrency`; um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
-7. **Agendamento não confiável para SLA:** o cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga. O intervalo observado variou de ~4h13m a mais de 25h; neste ciclo houve ~6h40m desde a execução anterior e o atraso frente ao slot das 00:00 UTC foi de ~4h00m (contra ~3h20m no ciclo anterior) — irregularidade persistente, sem garantia de regularidade.
+7. **Agendamento não confiável para SLA:** o cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga. O intervalo observado variou de ~4h13m a mais de 25h; neste ciclo houve ~8h35m desde a execução anterior e o atraso frente ao slot das 12:00 UTC foi de apenas ~34m50s (contra ~4h00m no slot das 00:00 UTC da execução anterior) — irregularidade persistente, sem garantia de regularidade.
 8. **Dependências não fixadas — risco latente:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. A sequência `v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7` comprova que o ambiente já mudou sem aviso entre execuções, prejudicando a reprodutibilidade.
 9. **Histórico raso:** `actions/checkout@v4` sem `fetch-depth: 0` limita a comparação entre execuções e a auditoria da reescrita de histórico detectada nos ciclos anteriores.
 10. **`output/` não é criado explicitamente:** existe porque está versionado; se removido, a escrita pode falhar. O workflow não garante `mkdir -p output`.
 11. **Permissões amplas e push direto na branch padrão:** `contents: write` é necessário para o push, mas `GITHUB_REF_PROTECTED=false` confirma ausência de proteção de branch, revisão humana ou PR.
 12. **Sem observabilidade:** não há upload de artefatos, resumo em `$GITHUB_STEP_SUMMARY`, registro da versão instalada nem notificação de falha. O `GITHUB_RUN_ID` só foi obtido porque o ambiente é acessível ao agente, não porque o workflow o registre.
 13. **Autorreferencialidade:** o relatório é versionado e alterado pelo agente, retroalimentando o loop de commits e podendo mascarar regressões reais (inclusive mudanças de versão do OpenCode).
+14. **Secret não verificável no ambiente do agente:** `OPENCODE_API_KEY` aparece vazia em `env` dentro desta sessão. O agente conseguiu executar, mas vale confirmar nas configurações do repositório que o secret está definido corretamente, para não depender de mecanismo implícito de autenticação.
 
 ## Sugestões práticas
 
@@ -63,9 +64,9 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
      group: opencode-agent
      cancel-in-progress: false
    ```
-6. Ajustar expectativas de agendamento: tratar o cron como "no máximo a cada 6 horas" ou usar disparo externo se houver SLA; manter o horário real, o atraso frente ao slot e o `GITHUB_RUN_ID` no relatório para monitorar a recorrência de atrasos (como os ~4h00m do slot das 00:00 UTC neste ciclo, frente a ~3h20m no ciclo anterior).
+6. Ajustar expectativas de agendamento: tratar o cron como "no máximo a cada 6 horas" ou usar disparo externo se houver SLA; manter o horário real, o atraso frente ao slot e o `GITHUB_RUN_ID` no relatório para monitorar a recorrência de atrasos (como os ~4h00m do slot das 00:00 UTC na execução anterior, contra ~35m nesta).
 7. **Fixar a versão do OpenCode e do modelo com prioridade máxima** (instalador com versão/checksum explícitas), registrando ambos no relatório. A sequência `v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7` comprova que o ambiente já mudou sem aviso e prejudica a reprodutibilidade.
-8. Definir `fetch-depth: 0` no checkout quando for necessário comparar execuções ou auditar alterações anteriores — isso também permitiria confirmar definitivamente a continuidade do histórico linear observada nos últimos oito ciclos.
+8. Definir `fetch-depth: 0` no checkout quando for necessário comparar execuções ou auditar alterações anteriores — isso também permitiria confirmar definitivamente a continuidade do histórico linear observada nos últimos nove ciclos.
 9. Incluir `mkdir -p output` no prompt ou em um step do workflow antes de escrever o relatório.
 10. Proteger a branch `main` ou comitar em branch dedicada com PR, exigindo revisão humana para alterações automáticas.
 11. Publicar o relatório como artefato (`actions/upload-artifact`) e/ou resumo em `$GITHUB_STEP_SUMMARY`.
