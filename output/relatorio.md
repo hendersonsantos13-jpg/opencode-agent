@@ -1,15 +1,15 @@
 # Relatório de Execução do Agente
 
-- **Data e hora da execução (UTC):** 2026-12-29 01:27:18 UTC (inspeção iniciada às 01:26:58 UTC; `date -u`)
+- **Data e hora da execução (UTC):** 2026-12-29 14:27:26 UTC (`date -u`, início da inspeção)
 - **Repositório:** `hendersonsantos13-jpg/opencode-agent` · **Branch:** `main` (`GITHUB_REF=refs/heads/main`)
-- **Commit analisado:** `55655053eebd2a4cf20407d85cb224ea7b550ad2` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent <opencode-agent@users.noreply.github.com>`, datado de `2026-12-28T15:27:44Z` (último push em `2026-12-28T15:27:45Z`)
-- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=52425124473` · `GITHUB_RUN_NUMBER=63` · `GITHUB_RUN_ATTEMPT=1` · ator `hendersonsantos13-jpg`
+- **Commit analisado:** `40663f57b137254569f485109af8b4c9893d5587` — "OpenCode Agent: atualizacao automatica", autor `opencode-agent <opencode-agent@users.noreply.github.com>`, datado de `2026-12-29T01:27:44Z` (último push em `2026-12-29T01:27:45Z`)
+- **Gatilho:** `schedule` (`cron: "0 */6 * * *"`) · `GITHUB_RUN_ID=52541236340` · `GITHUB_RUN_NUMBER=64` · `GITHUB_RUN_ATTEMPT=1` · ator `hendersonsantos13-jpg`
 - **Tipo de execução:** atualização do relatório existente em `output/relatorio.md`
 - **Estado do working tree:** limpo antes desta execução (`git status --short` vazio)
-- **Histórico visível:** 1 commit (`git rev-list --count HEAD` = 1; HEAD gravado em `.git/shallow`); `git show --stat` lista 3 arquivos e 123 inserções — **artefato do clone raso**, não evidência de *root commit*
+- **Histórico visível:** `git rev-list --count HEAD` = 1 e `git show --stat` lista 3 arquivos / 123 inserções — **artefato do clone raso** (`.git/shallow` contém o próprio HEAD), não evidência de *root commit*. O objeto do commit (`git cat-file -p HEAD`) declara `parent 55655053eebd2a4cf20407d85cb224ea7b550ad2`, que coincide com o HEAD da execução anterior; portanto o elo direto é confirmado, mas o histórico além dele não pode ser inspecionado neste checkout.
 - **Arquivos versionados:** 3 — `prompt.md` (11 linhas), `.github/workflows/agent.yml` (34 linhas), `output/relatorio.md` (78 linhas antes desta atualização)
-- **Metadados do repositório:** público, criado em `2026-12-01T14:13:45Z`, atualizado em `2026-12-01T14:13:46Z`, último push em `2026-12-28T15:27:45Z`, 0 stars, 0 issues abertas, sem descrição, sem licença e sem tópicos (`GITHUB_EVENT_PATH`); tamanho reportado pela API: 60 KB; linguagem: `null`
-- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow; `opencode --version` reporta **v2.6.7**; `OPENCODE_API_KEY` aparece vazia no `env` visível ao agente (o workflow a declara somente no step `opencode run`)
+- **Metadados do repositório:** público, criado em `2026-12-01T14:13:45Z`, atualizado em `2026-12-01T14:13:46Z`, último push em `2026-12-29T01:27:45Z`, 0 stars, 0 issues abertas, sem descrição, sem licença e sem tópicos (`GITHUB_EVENT_PATH`); tamanho reportado pela API: 61 KB; linguagem: `null`
+- **Ambiente:** `ubuntu-latest`, `GITHUB_EVENT_NAME=schedule`, `GITHUB_REF_PROTECTED=false`, modelo `opencode/hy4-flash-free` solicitado no workflow; `opencode --version` reporta **v2.7.0** (antes `v2.6.7`); `OPENCODE_API_KEY` aparece vazia no `env` visível ao agente (o workflow a declara somente no step `opencode run`)
 
 ## Resumo do projeto
 
@@ -29,28 +29,28 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
 
 ### Continuidade entre execuções
 
-- Relatório anterior: `2026-12-28 15:27:18 UTC` — produzido na execução `GITHUB_RUN_NUMBER=62`, que analisava o commit `1b4b07b` (datado de `2026-12-28T04:31:26Z`).
-- Commit analisado agora: `5565505`, datado de `2026-12-28T15:27:44Z`, com `pushed_at` em `15:27:45Z` — **26 segundos depois** do timestamp do relatório anterior. É o commit criado pela execução 61? Não: é o commit com que a **execução 62** encerrou e que permanece como HEAD até esta execução 63.
-- **Sequência de execuções íntegra neste ciclo:** o número avançou de 62 para 63 e `pushed_at` avançou de `2026-12-28T04:31:27Z` para `2026-12-28T15:27:45Z`. Somando o ciclo anterior (61 → 62), são três execuções consecutivas com commit/push detectável, sem lacuna como a execução 60.
-- **Intervalo e atraso:** `2026-12-29 01:27:18 UTC` é **~10h00m depois** do relatório anterior. O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC; a execução atual corresponde ao slot das 00:00 de 29/12, com **~1h27m18s de atraso** (contra ~3h27m18s na execução 62 e ~4h30m33s na 61). O atraso vem diminuindo e o intervalo entre relatórios caiu de ~15h56m → ~10h57m → ~10h00m, mas o agendamento continua sendo "melhor esforço", não pontual.
-- **Ressalva sobre o histórico Git:** `actions/checkout@v4` usa `fetch-depth: 1` e grava o próprio HEAD em `.git/shallow`. Por isso `git rev-list --count HEAD` retorna 1 e `git show --stat` exibe os 3 arquivos/123 inserções como se o commit fosse a raiz do repositório — o mesmo fenômeno que já levou relatórios anteriores a inferir "reescrita como *root commit*" ou "histórico linear confirmado". **Com este clone não é possível verificar continuidade linear nem reescrita de histórico**; a conclusão segura é que o HEAD atual foi o commit gerado pela execução 62.
-- **Versão do OpenCode:** permanece **`v2.6.7`** pela segunda execução consecutiva. A estabilidade ajuda a reprodutibilidade no curto prazo, mas continua não sendo garantida pelo workflow, pois o instalador não fixa versão nem checksum.
+- Relatório anterior: `2026-12-29 01:27:18 UTC` — produzido na execução `GITHUB_RUN_NUMBER=63`, que analisava o commit `5565505` (datado de `2026-12-28T15:27:44Z`).
+- Commit analisado agora: `40663f57`, datado de `2026-12-29T01:27:44Z`, com `pushed_at` em `01:27:45Z` — **26 segundos depois** do timestamp do relatório anterior. É o commit gerado pela **execução 63** e que permanece como HEAD até esta execução 64; o mesmo padrão de ~26 s observado entre as execuções 62 e 63.
+- **Sequência de execuções:** o número avançou de 63 para 64 e `pushed_at` avançou de `2026-12-28T15:27:45Z` para `2026-12-29T01:27:45Z`. São quatro execuções consecutivas com commit/push detectável (61 → 62 → 63 → 64), sem lacuna como a execução 60.
+- **Intervalo e atraso:** `2026-12-29 14:27:26 UTC` é **~13h00m08s depois** do relatório anterior. O cron prevê execuções às 00:00, 06:00, 12:00 e 18:00 UTC; a execução atual corresponde ao slot das 12:00 de 29/12, com **~2h27m26s de atraso** (contra ~1h27m18s na execução 63, ~3h27m18s na 62 e ~4h30m33s na 61). A tendência de redução do atraso **inverteu-se** nesta execução. Além disso, o intervalo de ~13h entre relatórios indica que o slot das 06:00 UTC não produziu relatório/commit detectável — ou que o slot das 12:00 atrasou ~8h27m e o das 06:00 foi perdido. Sem os logs das execuções não é possível distinguir as duas hipóteses; o agendamento segue sendo "melhor esforço", não pontual.
+- **Versão do OpenCode:** subiu de **`v2.6.7` para `v2.7.0`** entre as execuções 63 e 64. A série já registrada (`v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7` → `v2.7.0`) confirma que o ambiente muda sem aviso e sem controle de versão no workflow.
+- **Ressalva sobre o histórico Git:** `actions/checkout@v4` usa `fetch-depth: 1` e grava o próprio HEAD em `.git/shallow`. Por isso `git rev-list --count HEAD` retorna 1 e `git show --stat` exibe os 3 arquivos/123 inserções como se o commit fosse a raiz do repositório — o mesmo fenômeno que já levou relatórios anteriores a inferir "reescrita como *root commit*" ou "histórico linear confirmado". Nesta execução, `git cat-file -p HEAD` confirma o pai imediato (`5565505`), mas **com este clone não é possível verificar o histórico além disso** nem comparar árvores entre commits.
 
 ## Problemas ou melhorias encontradas
 
 1. **Ausência de código/documentação:** não há README, licença, `.gitignore`, testes nem código-fonte; o propósito só fica claro ao ler `prompt.md`.
 2. **Risco de violar a própria restrição da tarefa:** o workflow usa `git add -A`, que stageia qualquer alteração. A automação não reforça a regra "não faça mudanças fora da pasta `output/`"; a auditoria só é possível porque o agente inspeciona o working tree.
 3. **Sem `.gitignore`:** com `git add -A`, artefatos locais (cache do OpenCode, `.env`, logs, temporários) podem ser commitados acidentalmente.
-4. **Commit de ruído:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit a cada execução, apenas para atualizar a data do relatório — já são 3 ciclos seguidos de commit por atualização de timestamp.
+4. **Commit de ruído:** o timestamp muda a cada execução, então `git diff --cached --quiet` quase sempre encontra diferenças e cria novo commit a cada execução, apenas para atualizar a data do relatório — agora são 4 ciclos seguidos de commit por atualização de timestamp.
 5. **Prompt acoplado ao workflow em tempo de execução:** `$(cat prompt.md)` faz o comportamento efetivo depender do estado do arquivo no commit analisado, dificultando auditoria e permitindo que uma edição acidental no prompt altere o agente sem revisão.
 6. **Sem controle de concorrência:** não há `concurrency`; um `workflow_dispatch` manual pode sobrepor-se a uma execução agendada e causar conflito no `git push`.
-7. **Agendamento não confiável para SLA:** o cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga. O atraso frente ao slot caiu de ~4h30m → ~3h27m → ~1h27m, e a execução 60 não deixou push detectável. O agendamento é "melhor esforço", não garantido.
-8. **Dependências não fixadas — risco latente:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. O histórico de versões já registrado (`v2.5.1` → `v2.6.0` → `v2.6.3` → `v2.6.4` → `v2.6.5` → `v2.6.6` → `v2.6.7`) mostra que o ambiente mudou sem aviso entre execuções; a estabilidade atual é observação, não garantia.
-9. **Histórico raso e conclusões não verificáveis:** `actions/checkout@v4` sem `fetch-depth: 0` impede comparar execuções e inspecionar pais do commit. Relatórios anteriores extraíram conclusões sobre "root commits" e "histórico linear" a partir de um `git show --stat` contaminado pelo *shallow graft* — esse tipo de inferência pode propagar informações incorretas entre ciclos.
+7. **Agendamento não confiável para SLA:** o cron do GitHub Actions não garante pontualidade e pode descartar execuções sob carga. O atraso frente ao slot voltou a crescer (~1h27m → ~2h27m) e o slot das 06:00 UTC não deixou push detectável; o agendamento é "melhor esforço", não garantido.
+8. **Dependências não fixadas — risco confirmado nesta execução:** instalação via `curl ... | bash` e modelo `opencode/hy4-flash-free` sem versão fixada; executar script remoto sem checksum é risco de cadeia de suprimentos. O upgrade de `v2.6.7` para `v2.7.0` ocorreu sem qualquer alteração no repositório, demonstrando que o ambiente pode mudar entre execuções de forma não controlada.
+9. **Histórico raso e conclusões não verificáveis:** `actions/checkout@v4` sem `fetch-depth: 0` impede comparar execuções e inspecionar pais além do imediato. Relatórios anteriores extraíram conclusões sobre "root commits" e "histórico linear" a partir de um `git show --stat` contaminado pelo *shallow graft* — esse tipo de inferência pode propagar informações incorretas entre ciclos.
 10. **`output/` não é criado explicitamente:** existe porque está versionado; se removido, a escrita pode falhar. O workflow não garante `mkdir -p output`.
 11. **Permissões amplas e push direto na branch padrão:** `contents: write` é necessário para o push, mas `GITHUB_REF_PROTECTED=false` confirma ausência de proteção de branch, revisão humana ou PR.
-12. **Sem observabilidade:** não há upload de artefatos, resumo em `$GITHUB_STEP_SUMMARY`, registro da versão instalada nem notificação de falha. O `GITHUB_RUN_ID` só foi obtido porque o ambiente é acessível ao agente, não porque o workflow o registre — por isso a causa da ausência da execução 60 não pôde ser apurada daqui.
-13. **Autorreferencialidade:** o relatório é versionado e alterado pelo agente, retroalimentando o loop de commits e podendo mascarar regressões reais (inclusive mudanças de versão do OpenCode).
+12. **Sem observabilidade:** não há upload de artefatos, resumo em `$GITHUB_STEP_SUMMARY`, registro da versão instalada nem notificação de falha. O `GITHUB_RUN_ID` só foi obtido porque o ambiente é acessível ao agente, não porque o workflow o registre — por isso não é possível apurar daqui se o slot das 06:00 UTC falhou, foi atrasado ou foi descartado.
+13. **Autorreferencialidade:** o relatório é versionado e alterado pelo agente, retroalimentando o loop de commits e podendo mascarar regressões reais (inclusive mudanças de versão do OpenCode, como a de `v2.7.0`).
 14. **Verificação de secret (baixa prioridade):** `OPENCODE_API_KEY` aparece vazia no `env` do processo do agente porque o workflow a injeta apenas no step `opencode run` — escopo correto e, dado o sucesso das execuções, o secret parece estar funcionando. Ainda assim, vale confirmar nas configurações do repositório que está definido, para não depender de mecanismo implícito de autenticação.
 
 ## Sugestões práticas
@@ -65,13 +65,13 @@ O "produto" do repositório é ele mesmo: um **agente agendado que se autoexecut
      group: opencode-agent
      cancel-in-progress: false
    ```
-6. Ajustar expectativas de agendamento: tratar o cron como "no máximo a cada 6 horas" ou usar disparo externo se houver SLA; manter o horário real, o atraso frente ao slot e o `GITHUB_RUN_ID` no relatório para monitorar falhas e atrasos (como a execução 60 sem push e a melhora de ~3h27m para ~1h27m nesta).
-7. **Fixar a versão do OpenCode e do modelo com prioridade máxima** (instalador com versão/checksum explícitos), registrando ambos no relatório, para não repetir mudanças de ambiente sem aviso.
+6. Ajustar expectativas de agendamento: tratar o cron como "no máximo a cada 6 horas" ou usar disparo externo se houver SLA; manter o horário real, o atraso frente ao slot e o `GITHUB_RUN_ID` no relatório para monitorar falhas e atrasos (como o slot das 06:00 sem push e a volta do atraso para ~2h27m nesta).
+7. **Fixar a versão do OpenCode e do modelo com prioridade máxima** (instalador com versão/checksum explícitos), registrando ambos no relatório: a mudança `v2.6.7` → `v2.7.0` entre as duas últimas execuções mostra que o risco já se materializou.
 8. Definir `fetch-depth: 0` (ou pelo menos `fetch-depth: 2`) no checkout antes de fazer qualquer afirmação sobre pais do commit ou continuidade do histórico; até lá, evitar inferências a partir de `git show --stat` em clone raso.
 9. Incluir `mkdir -p output` no prompt ou em um step do workflow antes de escrever o relatório.
 10. Proteger a branch `main` ou comitar em branch dedicada com PR, exigindo revisão humana para alterações automáticas.
 11. Publicar o relatório como artefato (`actions/upload-artifact`) e/ou resumo em `$GITHUB_STEP_SUMMARY`, registrando também versão do OpenCode, `GITHUB_RUN_ID` e motivo de eventuais falhas.
-12. Tornar falhas visíveis com notificação (Slack/Teams/e-mail ou `::error::`) quando o agente, o commit ou o push falhar — isso permitiria diagnosticar a execução 60.
+12. Tornar falhas visíveis com notificação (Slack/Teams/e-mail ou `::error::`) quando o agente, o commit ou o push falhar — isso permitiria diagnosticar lacunas como a do slot das 06:00 UTC e a execução 60.
 
 ## Observação sobre o estado do repositório
 
